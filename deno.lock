@@ -8,6 +8,7 @@
     "jsr:@std/internal@^1.0.12": "1.0.12",
     "jsr:@std/path@^1.1.4": "1.1.4",
     "jsr:@std/testing@^1.0.17": "1.0.17",
+    "npm:eta@^4.5.1": "4.5.1",
     "npm:hono@^4.12.2": "4.12.2"
   },
   "jsr": {
@@ -47,6 +48,9 @@
     }
   },
   "npm": {
+    "eta@4.5.1": {
+      "integrity": "sha512-EaNCGm+8XEIU7YNcc+THptWAO5NfKBHHARxt+wxZljj9bTr/+arRoOm9/MpGt4n6xn9fLnPFRSoLD0WFYGFUxQ=="
+    },
     "hono@4.12.2": {
       "integrity": "sha512-gJnaDHXKDayjt8ue0n8Gs0A007yKXj4Xzb8+cNjZeYsSzzwKc0Lr+OZgYwVfB0pHfUs17EPoLvrOsEaJ9mj+Tg=="
     }
@@ -56,6 +60,7 @@
       "jsr:@std/assert@^1.0.19",
       "jsr:@std/path@^1.1.4",
       "jsr:@std/testing@^1.0.17",
+      "npm:eta@^4.5.1",
       "npm:hono@^4.12.2"
     ]
   }

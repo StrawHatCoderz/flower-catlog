@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <title>Guest Book</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+  <header>
+    <h1><a href="/">&lt;&lt;</a>Guest Book</h1>
+    <% if (it.isLoggedIn) { %>
+      <form action="/logout" method="POST">
+        <span><%= it.user %></span>
+        <button type='submit'>Logout</button>
+      </form>
+    <% }  %>
+  </header>
+  <main>
+    <form action="/comment" method="POST">
+      <label for="comment">Comment</label>
+      <textarea
+        placeholder="Type Your Comment Here..."
+        id="comment"
+        name="comment"
+        required
+        <% if(!it.isLoggedIn) { %>
+          disabled
+        <% } %>
+      ></textarea>
+        <button
+          type="submit"
+          id="submit"
+      <% if(!it.isLoggedIn) { %>
+          disabled
+      <% } %>
+        >Submit</button>
+      <% if(!it.isLoggedIn) { %>
+        <p><a href="/login.html">Login</a> to comment</p>
+      <% } %>
+    </form>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Comment</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% it.comments.forEach(function({name, comment}) { %>
+        <tr>
+          <td><%= name %></td>
+          <td><%= comment %></td>
+        </tr>
+      <% }) %>
+      </tbody>
+    </table>
+  </main>
+</body>
