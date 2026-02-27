@@ -9,7 +9,7 @@ export const rejectAuthorizedUser = async (context, next) => {
 };
 
 export const rejectUnauthorizedUser = async (context, next) => {
-	const user = getCookie('username');
+	const user = getCookie(context, 'username');
 	if (!user) {
 		return context.redirect('/guestbook.html');
 	}

@@ -2,9 +2,12 @@ import { Eta } from 'eta';
 import { Hono } from 'hono';
 import { serveStatic } from 'hono/deno';
 import { logger } from 'hono/logger';
-import { login } from './handlers/auth_handler.js';
+import { login, logout } from './handlers/auth_handler.js';
 import { serveGuestbookPage } from './handlers/guestbook_handler.js';
-import { rejectAuthorizedUser } from './middlewares/auth_middleware.js';
+import {
+	rejectAuthorizedUser,
+	rejectUnauthorizedUser,
+} from './middlewares/auth_middleware.js';
 
 export const createApp = () => {
 	const app = new Hono();
@@ -29,6 +32,7 @@ export const createApp = () => {
 		rejectAuthorizedUser,
 		serveStatic({ root: './public/pages' }),
 	);
+	app.post('/logout', rejectUnauthorizedUser, logout);
 	app.get('*', serveStatic({ root: './public' }));
 
 	return app;
