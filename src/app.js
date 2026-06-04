@@ -10,22 +10,20 @@ import {
 	rejectUnauthorizedUser,
 } from './middlewares/auth_middleware.js';
 
-export const createApp = () => {
+const setupETAContext = (eta) => {
+	return async (context, next) => {
+		context.eta = eta;
+		await next();
+	};
+};
+
+export const createApp = (appData) => {
 	const app = new Hono();
 	const eta = new Eta({ views: './src/templates' });
 
-	const appData = {
-		comments: [],
-	};
-
 	app.use(logger());
-	app.get(
-		'/guestbook.html',
-		async (context, next) => {
-			context.eta = eta;
-			await next();
-		},
-		(context) => serveGuestbookPage(context, appData),
+	app.get('/guestbook.html', setupETAContext(eta), (context) =>
+		serveGuestbookPage(context, appData),
 	);
 	app.post('/login', rejectAuthorizedUser, login);
 	app.get(

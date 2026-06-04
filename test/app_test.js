@@ -8,11 +8,34 @@ describe('flower catalog', () => {
 		app = createApp();
 	});
 
-	it(' => should serve requests using hono', async () => {
+	it(' => should serve home request', async () => {
 		const response = await app.request('/');
-		const payload = await response.text();
+		await response.text();
+		const contentType = response.headers.get('content-type');
 
 		assertEquals(response.status, 200);
-		assertEquals(payload, 'Hello Deno!');
+		assertEquals(contentType, 'text/html; charset=utf-8');
+	});
+
+	it(' => should serve login GET request', async () => {
+		const response = await app.request('/login.html');
+		await response.text();
+		const contentType = response.headers.get('content-type');
+
+		assertEquals(response.status, 200);
+		assertEquals(contentType, 'text/html; charset=utf-8');
+	});
+
+	it(' => should serve login POST request', async () => {
+		const payload = new FormData();
+		payload.append('username', 'deadpool');
+
+		const response = await app.request('/login', {
+			body: payload,
+			method: 'POST',
+		});
+		await response.text();
+
+		assertEquals(response.status, 303);
 	});
 });
